@@ -5,9 +5,8 @@ var array = [{fullName:'abderrahim'},{fullName:'agra'},{fullName:'ilham'},{fullN
 // array[array.length] = {fullName:'khalil'}
 
 function addToArray(){
-
-    return array[array.length] = {fullName:document.getElementById('fullName').value}
-    
+    array[array.length] = {fullName:document.getElementById('fullName').value}
+    Read()
 }
 
 function Read(){
@@ -16,9 +15,14 @@ function Read(){
     document.getElementById('tableBody').innerHTML += `
             <tr>
                 <td>${array[index].fullName}</td>
-                <td><button>update</button></td>
+                <td><button onclick='Update(${index})' >update</button></td>
                 <td><button>delete</button></td>
             </tr>
        `
   }
+}
+
+function Update(index){
+    array[index].fullName = prompt('what is the updated name ?')
+    Read()
 }
